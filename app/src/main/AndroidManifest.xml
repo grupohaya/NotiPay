@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permisos necesarios -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    
+    <!-- PERMISOS PARA GARANTIZAR CAPTURA AL 100% -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- API 33+ (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:icon="@mipmap/ic_launcher"
+        android:label="NotiPay"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NotiPay"
+        tools:targetApi="31">
+
+        <!-- SPLASH SCREEN - Punto de entrada de la app -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.NotiPay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ONBOARDING - Primera vez -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.NotiPay" />
+
+        <!-- Actividad principal con Compose -->
+        <activity
+            android:name=".MainActivityCompose"
+            android:exported="false"
+            android:theme="@style/Theme.NotiPay" />
+
+        <!-- Guia para implementar el backend (contrato, ejemplos de codigo y prompt para IA) -->
+        <activity
+            android:name=".ComoImplementarActivity"
+            android:exported="false"
+            android:theme="@style/Theme.NotiPay" />
+
+        <!-- Tutorial paso-a-paso de configuracion del dispositivo (Oppo/Xiaomi/etc) -->
+        <activity
+            android:name=".DeviceSetupActivity"
+            android:exported="false"
+            android:theme="@style/Theme.NotiPay" />
+
+        <!-- Actividad original (backup) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.DarkActionBar" />
+
+        <!-- SERVICIO DE ESCUCHA DE NOTIFICACIONES (CRÍTICO) -->
+        <service
+            android:name=".TransactionNotificationListener"
+            android:label="NotiPay"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true"
+            android:foregroundServiceType="dataSync">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- SERVICIO FOREGROUND MONITOR (Mantiene el listener activo) -->
+        <service
+            android:name=".TransactionNotificationMonitor"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- JOB SERVICE WATCHDOG (Verificación periódica) -->
+        <service
+            android:name=".NotificationListenerWatchdog"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- BROADCAST RECEIVER (Auto-reinicio) -->
+        <receiver
+            android:name=".NotificationServiceRestarter"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="RESTART_NOTIFICATION_LISTENER" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

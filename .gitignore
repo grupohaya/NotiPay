@@ -1,0 +1,40 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+google-services.json
+
+# Documentación privada
+BACKEND_API.md
+
+# Keystore de firma
+*.keystore
+*.jks
+*.p12
+keystore.properties
+.keystore_pass.txt
+
+# Videotutoriales: medios pesados (el guion, la receta, los cues y los .srt/.vtt sí van al repo)
+docs/videos/**/*.mp4
+docs/videos/**/*.mp3
+docs/videos/**/*.mov
+docs/videos/**/work/
+
+# Kotlin y builds de los módulos
+.kotlin/
+**/build/
+
+# Demo del proyecto original (datos de terceros): no se publica
+presentation/

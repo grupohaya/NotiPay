@@ -1,0 +1,28 @@
+Hola. En este video dejas NotiPay lista para capturar los pagos que recibes en tu celular.
+La primera vez que la abres, verás una breve presentación.
+NotiPay detecta tus notificaciones de pago, las envía a tu backend aunque el celular esté en reposo, y no las duplica.
+Toca Comenzar.
+Estás en Inicio. Arriba dice Sin permisos: vamos a darle los permisos que necesita.
+Entra a Config y, en la tarjeta Permisos, toca Acceso a notificaciones.
+Busca NotiPay en la lista, activa el permiso y confirma con Permitir. <break time="1.5s" />
+Con este permiso, NotiPay puede leer las notificaciones de pago.
+Vuelve a la app: ahora dice Permisos OK.
+Ahora toca Optimización de batería y elige Permitir. <break time="1.0s" />
+Así Android no detiene la captura cuando apagas la pantalla.
+Ahora conecta tu backend. En u erre ele del Backend, escribe su dirección. <break time="1.5s" />
+En Token de autenticación, escribe el token que definiste en tu backend. <break time="1.5s" />
+Toca Guardar. NotiPay valida el token con tu backend y solo lo guarda si es correcto.
+Si sale Token inválido, revisa que sea el mismo token de tu backend.
+¿Aún no tienes backend? Toca Cómo implementarlo, o mira el video anterior.
+Vuelve a Inicio. En Servicio de captura, deja el switch encendido.
+Ahora dice Capturando transacciones, y arriba, Activo.
+En tus notificaciones verás NotiPay activo: es lo que mantiene la captura encendida. <break time="0.5s" />
+Para comprobar que todo funciona, en Config toca Enviar pago de prueba.
+Si Android te pregunta, permite las notificaciones de NotiPay. <break time="1.0s" />
+Llega una notificación de pago, como cuando te yapean.
+En este video es un pago simulado.
+En Historial aparece el pago de veinticinco soles con cincuenta, con OK: ya llegó a tu backend. <break time="0.5s" />
+Desde tu backend, el pago puede llegar al instante a tus sistemas, con un webhook o con notificaciones push de Google.
+Si tu celular es Xiaomi, Huawei, Honor, Oppo, Realme, OnePlus o Vivo, en Config verás Configuración del dispositivo.
+Toca Abrir tutorial paso a paso y síguelo, para que el celular no cierre NotiPay.
+Eso es todo. NotiPay trabaja en segundo plano: no necesitas tenerla abierta.

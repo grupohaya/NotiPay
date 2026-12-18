@@ -1,0 +1,34 @@
+Quiero recibir en mi backend los pagos que captura la app NotiPay. Implementa el endpoint completo en [MI LENGUAJE Y FRAMEWORK, por ejemplo Laravel 11, Express, NestJS, ASP.NET Core, Django o Spring Boot] y guarda los pagos en [MI BASE DE DATOS, por ejemplo MySQL, PostgreSQL, SQL Server o MongoDB].
+
+El contrato es fijo, no lo cambies:
+
+1. Una sola ruta, /notipay, que acepte GET y POST. La URL completa (https://mi-dominio.com/notipay) es la que pondré en la app.
+
+2. Autenticación: la app envía el header "Authorization: Bearer <token>" en el GET y en cada POST. El token es un secreto que defino en la variable de entorno NOTIPAY_TOKEN. Compáralo en tiempo constante. Si falta o no coincide, responde 401.
+
+3. GET: solo valida el token. Si es válido, responde 200 con {"valid": true, "name": "<nombre de mi negocio>"}; el nombre sale de la variable NOTIPAY_NAME (por defecto "Mi negocio").
+
+4. POST: recibe un pago en JSON con estos campos (todos texto, salvo timestamp, que es número):
+   - id_envio: identificador único del envío (UUID)
+   - monto: monto con punto decimal, por ejemplo "25.50"
+   - persona: nombre de quien paga o recibe
+   - tipo: INGRESO, EGRESO, PAGO o RETIRO
+   - codigo_seguridad: código de la operación; puede venir vacío
+   - fecha: "dd/MM/yyyy HH:mm:ss", en la hora del celular
+   - timestamp: milisegundos desde 1970
+   - mensaje_completo: texto completo de la notificación
+   - dispositivo_id: identificador del celular
+   - app_source: app de origen del pago, por ejemplo YAPE
+   Guárdalo en una tabla (o colección) notipay_pagos, con id_envio como índice único, monto como decimal(12,2) y la fecha en que se recibió. Si se guardó, responde 200 con {"success": true}. Si el id_envio ya existe, no lo dupliques y responde igual 200 con {"success": true, "duplicate": true}. Si faltan id_envio o monto, responde 400.
+
+5. La app reintenta cualquier respuesta que no sea 2xx, 401 o 403, así que el mismo pago puede llegar varias veces: el índice único es obligatorio. Responde en menos de 10 segundos; si necesitas hacer algo pesado con el pago, hazlo después, fuera de la petición.
+
+6. Si mi proyecto tiene autenticación global (sesión, JWT, middleware de login), excluye esta ruta y protégela solo con el token. La URL debe funcionar con HTTPS.
+
+7. Después de guardar un pago nuevo (no los duplicados), avísalo en tiempo real con [ELIGE: un webhook a la URL de mi otro sistema / WebSocket o Server-Sent Events para mi panel web / notificaciones push con Firebase Cloud Messaging a los celulares de mi equipo / nada por ahora]. Hazlo sin demorar la respuesta a la app (después de responder o en una cola). Los pagos con app_source "PRUEBA" son de prueba: guárdalos igual, pero márcalos como prueba.
+
+Entrégame:
+- El código completo: ruta, controlador o handler, modelo y migración de la tabla.
+- En qué archivo va cada parte dentro de mi proyecto y cómo configuro NOTIPAY_TOKEN y NOTIPAY_NAME.
+- Tres comandos curl para probarlo: un GET con el token correcto (debe dar 200), el mismo GET con un token equivocado (debe dar 401) y un POST con este pago de ejemplo, que debe dar 200 y otra vez 200 con "duplicate": true si lo repito:
+{"id_envio":"3f8b2c1e-7d4a-4b9e-9c21-5a6f0e8d1b23","monto":"25.50","persona":"Cliente Prueba","tipo":"INGRESO","codigo_seguridad":"123","fecha":"18/12/2026 15:30:00","timestamp":1797625800000,"mensaje_completo":"Cliente Prueba te envió un pago por S/ 25.50. El cód. de seguridad es: 123","dispositivo_id":"a1b2c3d4e5f60718","app_source":"YAPE"}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="512" height="512">
+  <title>NotiPay</title>
+  <defs>
+    <linearGradient id="np-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108">
+      <stop offset="0" stop-color="#6C63FF"/>
+      <stop offset="1" stop-color="#5048E5"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M34,18 H74 A16,16 0 0,1 90,34 V74 A16,16 0 0,1 74,90 H34 A16,16 0 0,1 18,74 V34 A16,16 0 0,1 34,18 Z" fill="url(#np-bg)"/>
+    <path d="M47,32.4 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0 Z" fill="#FFFFFF"/>
+    <path d="M50.5,35 C41.2,35 35,42 35,51 L35,59.5 C35,63.6 33.2,66.3 30.5,68.3 L30.5,69.3 Q30.5,70.5 31.7,70.5 L69.3,70.5 Q70.5,70.5 70.5,69.3 L70.5,68.3 C67.8,66.3 66,63.6 66,59.5 L66,51 C66,42 59.8,35 50.5,35 Z" fill="#FFFFFF"/>
+    <path d="M44.5,73.5 L56.5,73.5 A6,6 0 0,1 44.5,73.5 Z" fill="#FFFFFF"/>
+    <path d="M57.5,38.5 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 Z" fill="#13DEB9" stroke="#5E56F2" stroke-width="3"/>
+    <path d="M63,38.8 L66.2,42 L72,35.6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

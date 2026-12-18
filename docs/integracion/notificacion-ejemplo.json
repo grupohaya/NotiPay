@@ -1,0 +1,12 @@
+{
+  "id_envio": "3f8b2c1e-7d4a-4b9e-9c21-5a6f0e8d1b23",
+  "monto": "25.50",
+  "persona": "Cliente Prueba",
+  "tipo": "INGRESO",
+  "codigo_seguridad": "123",
+  "fecha": "18/12/2026 15:30:00",
+  "timestamp": 1797625800000,
+  "mensaje_completo": "Cliente Prueba te envió un pago por S/ 25.50. El cód. de seguridad es: 123",
+  "dispositivo_id": "a1b2c3d4e5f60718",
+  "app_source": "YAPE"
+}

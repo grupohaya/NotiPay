@@ -1,0 +1,20 @@
+{
+  "difuminar": [
+    {
+      "desde": "fin 20",
+      "hasta": "fin 23 +0.5",
+      "x": 0,
+      "y": 40,
+      "ancho": 1080,
+      "alto": 660,
+      "texto": "Notificación de pago (simulada)"
+    }
+  ],
+  "laminas": [
+    {
+      "desde": "inicio 25 -0.2",
+      "hasta": "fin 25 +0.3",
+      "imagen": "lamina-recorrido.png"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">NotiPay</string>
+    <string name="title">NotiPay</string>
+    <string name="subtitle">Sincronizacion de transacciones</string>
+    <string name="estado_del_permiso">Estado del Permiso</string>
+</resources>
