@@ -5,7 +5,7 @@ object AppConfig {
 
     /**
      * URL por defecto del backend: vacia. Cada usuario pone la de su propio backend en la pestana Config
-     * (el contrato que debe cumplir esta en docs/integracion).
+     * (el contrato que debe cumplir esta en integracion).
      */
     const val BACKEND_URL = ""
 

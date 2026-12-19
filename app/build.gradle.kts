@@ -64,10 +64,10 @@ android {
     kotlin {
         jvmToolchain(21)
     }
-    // La guia "Como implementarlo" muestra los mismos archivos de docs/integracion (contrato, ejemplos, prompt)
+    // La guia "Como implementarlo" muestra los mismos archivos de integracion (contrato, ejemplos, prompt)
     sourceSets {
         getByName("main") {
-            assets.srcDir("../docs/integracion")
+            assets.srcDir("../integracion")
         }
     }
     buildFeatures {

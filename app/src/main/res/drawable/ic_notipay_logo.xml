@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo de NotiPay. Generado desde docs/brand (misma geometria que notipay-icono.svg). -->
+<!-- Logo de NotiPay. Generado desde brand (misma geometria que notipay-icono.svg). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
     android:width="72dp"
     android:height="72dp"

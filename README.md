@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/brand/notipay-logo.svg" alt="NotiPay" width="320"></p>
+<p align="center"><img src="brand/notipay-logo.svg" alt="NotiPay" width="320"></p>
 
 # NotiPay
 
@@ -60,24 +60,24 @@ Un `401` o `403` marca el token como inválido en la app; cualquier otra falla s
 
 ## Conectar tu backend
 
-Todo lo necesario está en [docs/integracion](docs/integracion/README.md): el contrato completo, cómo probarlo con
+Todo lo necesario está en [integracion](integracion/README.md): el contrato completo, cómo probarlo con
 `curl` y cómo avisar a tus sistemas en tiempo real (webhook, WebSocket o notificaciones push con Firebase Cloud
 Messaging). La misma guía está dentro de la app, en **Config > Cómo implementarlo**, con el código listo para copiar.
 
 | Lenguaje | Ejemplo |
 | -------- | ------- |
-| PHP 8.1+ | [php.php](docs/integracion/ejemplos/php.php) |
-| Laravel | [laravel.php](docs/integracion/ejemplos/laravel.php) |
-| Node.js (Express) | [node-express.js](docs/integracion/ejemplos/node-express.js) |
-| NestJS | [nestjs.controller.ts](docs/integracion/ejemplos/nestjs.controller.ts) |
-| C# (.NET 8) | [Program.cs](docs/integracion/ejemplos/Program.cs) |
-| Python (FastAPI) | [python_fastapi.py](docs/integracion/ejemplos/python_fastapi.py) |
-| Go 1.22+ | [main.go](docs/integracion/ejemplos/main.go) |
-| Rust (axum) | [main.rs](docs/integracion/ejemplos/main.rs) |
-| Java (Spring Boot 3) | [NotipayApplication.java](docs/integracion/ejemplos/NotipayApplication.java) |
+| PHP 8.1+ | [php.php](integracion/ejemplos/php.php) |
+| Laravel | [laravel.php](integracion/ejemplos/laravel.php) |
+| Node.js (Express) | [node-express.js](integracion/ejemplos/node-express.js) |
+| NestJS | [nestjs.controller.ts](integracion/ejemplos/nestjs.controller.ts) |
+| C# (.NET 8) | [Program.cs](integracion/ejemplos/Program.cs) |
+| Python (FastAPI) | [python_fastapi.py](integracion/ejemplos/python_fastapi.py) |
+| Go 1.22+ | [main.go](integracion/ejemplos/main.go) |
+| Rust (axum) | [main.rs](integracion/ejemplos/main.rs) |
+| Java (Spring Boot 3) | [NotipayApplication.java](integracion/ejemplos/NotipayApplication.java) |
 
 Todos validan el token en tiempo constante, guardan el pago y evitan duplicados; cada uno pasa las mismas pruebas del
-contrato (Laravel, revisado solo en sintaxis). Si trabajas con un asistente de IA, [prompt-ia.txt](docs/integracion/prompt-ia.txt)
+contrato (Laravel, revisado solo en sintaxis). Si trabajas con un asistente de IA, [prompt-ia.txt](integracion/prompt-ia.txt)
 le pide el endpoint completo para tu lenguaje y tu base de datos.
 
 ## Instalar y configurar
@@ -90,8 +90,6 @@ le pide el endpoint completo para tu lenguaje y tu base de datos.
 4. Escribe la **URL del Backend** y el **Token de autenticación**, y toca **Guardar**.
 5. En **Inicio**, deja encendido el switch de **Servicio de captura**.
 6. Toca **Enviar pago de prueba** en Config y revisa que aparezca en el **Historial** con «OK».
-
-Los guiones de los videotutoriales están en [docs/videos](docs/videos/README.md).
 
 ## Compilar
 
@@ -130,9 +128,8 @@ app/src/main/java/pe/notipay/app/
   MainActivityCompose.kt               Inicio, Config e Historial
   ComoImplementarActivity.kt           guía «Cómo implementarlo»
   DeviceSetupActivity.kt               guía de ajustes por marca
-docs/integracion/   contrato, ejemplos de backend y prompt para IA (también van dentro de la app)
-docs/videos/        método, plantilla y guiones de los videotutoriales
-docs/brand/         logo e ícono
+integracion/   contrato, ejemplos de backend y prompt para IA (también van dentro de la app)
+brand/         logo, ícono y su generador
 ```
 
 ## Privacidad y seguridad
@@ -162,8 +159,8 @@ NotiPay se distribuye bajo la [GNU Affero General Public License v3.0](LICENSE).
 redistribuir NotiPay; si lo modificas y lo distribuyes o lo ofreces como servicio en red, debes publicar tu código bajo
 la misma licencia.
 
-Excepción: los ejemplos de backend y el prompt de [docs/integracion](docs/integracion) están bajo
-[MIT-0](docs/integracion/LICENSE). Puedes copiarlos en tu backend sin publicar tu código ni dar atribución.
+Excepción: los ejemplos de backend y el prompt de [integracion](integracion) están bajo
+[MIT-0](integracion/LICENSE). Puedes copiarlos en tu backend sin publicar tu código ni dar atribución.
 
 ## Créditos
 

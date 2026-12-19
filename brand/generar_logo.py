@@ -8,7 +8,7 @@ import sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 RES = os.path.join(ROOT, "app/src/main/res")
-BRAND = os.path.join(ROOT, "docs/brand")
+BRAND = os.path.join(ROOT, "brand")
 
 PURPLE = "#6C63FF"
 PURPLE_DARK = "#5048E5"
@@ -78,7 +78,7 @@ def vector(size_dp, vw, vh, body, translate=None, aapt=False):
         inner = (f'<group android:translateX="{translate[0]}" android:translateY="{translate[1]}">\n        '
                  + body.replace("\n    ", "\n        ") + "\n    </group>")
     return f"""<?xml version="1.0" encoding="utf-8"?>
-<!-- Logo de NotiPay. Generado desde docs/brand (misma geometria que notipay-icono.svg). -->
+<!-- Logo de NotiPay. Generado desde brand (misma geometria que notipay-icono.svg). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"{ns}
     android:width="{size_dp[0]}dp"
     android:height="{size_dp[1]}dp"

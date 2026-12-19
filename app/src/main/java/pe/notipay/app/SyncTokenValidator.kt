@@ -8,7 +8,7 @@ import java.net.URL
 /**
  * Valida el token de sincronizacion contra el backend y recuerda si es valido.
  *
- * Contrato de NotiPay (docs/integracion): una sola URL. GET con "Authorization: Bearer <token>" valida el token
+ * Contrato de NotiPay (integracion): una sola URL. GET con "Authorization: Bearer <token>" valida el token
  * (2xx si es valido, 401 si no) y POST recibe cada pago. La app solo guarda un token si el backend lo acepta.
  * Despues, cada envio actualiza el estado: un 401/403 (token revocado) lo marca como invalido y un 2xx como valido.
  */

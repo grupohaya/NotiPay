@@ -49,7 +49,7 @@ import pe.notipay.app.ui.theme.NotiPayTheme
 
 /**
  * Guia "Como implementarlo": el contrato que debe cumplir el backend del usuario, codigo de ejemplo en varios
- * lenguajes y un prompt para IA. Los textos salen de docs/integracion (empaquetados como assets), los mismos de la
+ * lenguajes y un prompt para IA. Los textos salen de integracion (empaquetados como assets), los mismos de la
  * documentacion del repositorio.
  */
 class ComoImplementarActivity : ComponentActivity() {
