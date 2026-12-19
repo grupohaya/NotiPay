@@ -164,7 +164,8 @@ Excepción: los ejemplos de backend y el prompt de [integracion](integracion) es
 
 ## Créditos
 
-Basado en el trabajo original de [Pierre Juarez](https://github.com/pierre-juarez). Desarrollo y mantenimiento:
+Basado en «yape-listener», el trabajo original de [Pierre Juarez](https://github.com/pierre-juarez), publicado
+bajo la licencia MIT; su aviso se conserva en [NOTICE](NOTICE). Desarrollo y mantenimiento:
 **Grupo Haya**.
 
 NotiPay se construye con el apoyo de [Claude](https://www.anthropic.com/claude), de Anthropic, usado como asistente de
