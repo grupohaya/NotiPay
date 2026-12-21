@@ -82,7 +82,9 @@ le pide el endpoint completo para tu lenguaje y tu base de datos.
 
 ## Instalar y configurar
 
-1. Instala el APK en un celular con Android 7.0 o superior.
+1. Descarga el APK de la [última versión](https://github.com/grupohaya/NotiPay/releases/latest) e instálalo en un
+   celular con Android 7.0 o superior. Los APK oficiales están firmados con el certificado de SHA-256
+   `0e61c1ef370972665689902aafd1ff42b11122787da308a793c120c16de6e296`.
 2. En **Config**, toca **Acceso a notificaciones** y activa NotiPay. Si Android lo muestra como «ajuste restringido»
    (APK instalado desde un archivo, Android 13+), ve a Ajustes > Aplicaciones > NotiPay > menú de tres puntos >
    «Permitir ajustes restringidos».
